@@ -1,16 +1,19 @@
 @import "tailwindcss";
 
 /* Palette: the logo colors are defined once here (constitution Principle I). Utilities such as
-   text-ink, bg-paper, and text-accent are generated from these tokens. */
+   text-ink, bg-paper, and text-accent are generated from these tokens. All other colors are tints
+   of Charcoal Slate mixed into Mist Grey (contracts/visual-tokens.md, feature 002). */
 @theme {
-  --color-ink: #4b5058; /* Charcoal Slate: text, header, dark sections */
-  --color-paper: #f4f5f6; /* Mist Grey: backgrounds, text on dark sections */
-  --color-accent: #d7263d; /* Signal Red: accent only */
-  --color-ink-soft: #666d76; /* Tint of Charcoal Slate; about 4.8:1 on Mist Grey */
+  --color-ink: #4b5058; /* Charcoal Slate: text, header, footer, dark bands */
+  --color-paper: #f4f5f6; /* Mist Grey: logo plates, light buttons, text on dark bands */
+  --color-accent: #d7263d; /* Signal Red: accent only (decorative lines on grey) */
+  --color-ink-soft: #666d76; /* Charcoal tint; allowed only on Mist Grey, never on the greys below */
+  --color-mist-mid: #caccce; /* 25% Charcoal in Mist: page background; Charcoal text 5.04:1 */
+  --color-mist-light: #dbdcde; /* 15% Charcoal in Mist: cards and panels; Charcoal text 5.91:1 */
 
-  /* Fonts are self-hosted through @fontsource (imported in Layout.astro), as in the skeleton. */
-  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+  /* Self-hosted variable fonts (imported in Layout.astro); Latin, Latin Extended, and Cyrillic. */
+  --font-sans: "Source Sans 3 Variable", system-ui, "Segoe UI", Arial, sans-serif;
+  --font-display: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -18,10 +21,10 @@ html {
 }
 
 body {
-  background-color: var(--color-paper);
+  background-color: var(--color-mist-mid);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.6;
 }
 
@@ -29,9 +32,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: normal;
 }
 
 /* Layout width, as in the skeleton (.container, max 1220px). */
@@ -46,24 +49,44 @@ h3 {
   color: var(--color-paper);
 }
 .brand {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 26px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   line-height: 1;
 }
-.logo-chip {
+@media (max-width: 479px) {
+  .brand {
+    font-size: 18px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Logo on a Mist Grey plate (logo guidelines: color version on a very light ground).
+   Sizes: 64 px minimum everywhere, 72 px in the header on wide screens (data-model.md, feature 002). */
+.logo-plate {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  padding: 8px;
   background: var(--color-paper);
+  flex-shrink: 0;
 }
+.logo-plate img {
+  width: 64px;
+  height: 64px;
+}
+@media (min-width: 900px) {
+  .logo-plate:not(.is-footer) img {
+    width: 72px;
+    height: 72px;
+  }
+}
+
 .nav-link {
   position: relative;
-  font-size: 16px;
-  opacity: 0.85;
+  font-size: 17px;
+  opacity: 0.9;
 }
 .nav-link:hover,
 .nav-link[aria-current="page"] {
@@ -84,7 +107,8 @@ h3 {
   color: var(--color-paper);
   border: 1px solid color-mix(in srgb, var(--color-paper) 50%, transparent);
   padding: 8px 34px 8px 14px;
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: 16px;
   cursor: pointer;
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
     linear-gradient(135deg, currentColor 50%, transparent 50%);
@@ -100,13 +124,13 @@ h3 {
   display: none;
 }
 
-/* Typography blocks from the skeleton */
+/* Typography blocks */
 .kicker {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 14px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -119,34 +143,32 @@ h3 {
   background: var(--color-accent);
 }
 .display-title {
-  font-size: clamp(56px, 8vw, 112px);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 1.02;
 }
 .page-title {
-  font-size: clamp(44px, 6vw, 80px);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: clamp(40px, 5.5vw, 72px);
+  line-height: 1.05;
 }
 .section-title {
-  font-size: clamp(34px, 4vw, 52px);
+  font-size: clamp(32px, 3.6vw, 48px);
 }
 .lead {
   font-size: 22px;
   line-height: 1.45;
 }
 
-/* Sections */
+/* Surfaces (contracts/visual-tokens.md Surfaces) */
 .surface-dark {
   background: var(--color-ink);
   color: var(--color-paper);
 }
-/* Charcoal overlay over the hero photo, after the skeleton's .hero-media gradient. */
+.surface-mist-light {
+  background: var(--color-mist-light);
+}
+/* Charcoal overlay over photos, after the skeleton's .hero-media gradient. */
 .hero-overlay {
   background: linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 97%, transparent), color-mix(in srgb, var(--color-ink) 85%, transparent) 45%, color-mix(in srgb, var(--color-ink) 25%, transparent));
-}
-.surface-mist-deep {
-  background: color-mix(in srgb, var(--color-ink) 9%, var(--color-paper));
 }
 
 /* Buttons */
@@ -155,7 +177,8 @@ h3 {
   align-items: center;
   gap: 12px;
   padding: 14px 24px;
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.04em;
   border: 1px solid currentColor;
@@ -185,16 +208,20 @@ h3 {
   border-bottom: 1px solid color-mix(in srgb, var(--color-paper) 15%, transparent);
 }
 .card-grid.on-light {
-  border-color: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  border-color: color-mix(in srgb, var(--color-ink) 25%, transparent);
 }
 .card-grid.on-light > * {
-  border-color: color-mix(in srgb, var(--color-ink) 18%, transparent);
-  background: var(--color-paper);
+  border-color: color-mix(in srgb, var(--color-ink) 25%, transparent);
+  background: var(--color-mist-light);
 }
 .index-no {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-size: 14px;
-  opacity: 0.75;
+}
+
+/* Service anchors used by the interactive logo links (feature 003, FR-007). */
+.service-row {
+  scroll-margin-top: 24px;
 }
 
 /* Footer */

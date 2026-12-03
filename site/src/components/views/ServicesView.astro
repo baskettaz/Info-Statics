@@ -16,14 +16,14 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
   <PageHero kicker={t.brand.name} title={t.services.heading} intro={t.services.intro} />
 
   <section class="py-20">
-    <div class="container-wide border-t border-ink/15">
+    <div class="container-wide border-t border-ink/30">
       {
         t.services.items.map((service, index) => (
-          <article class="grid gap-4 border-b border-ink/15 py-14 md:grid-cols-[120px_1fr]">
+          <article id={service.domain} class="service-row grid gap-4 border-b border-ink/30 py-14 md:grid-cols-[120px_1fr]">
             <span class="index-no">{number(index)}</span>
             <div>
               <h2 class="section-title">{service.name}</h2>
-              <p class="mt-4 text-[15px] uppercase tracking-wider text-ink-soft">
+              <p class="mt-4 text-[15px] uppercase tracking-wider text-ink">
                 {t.services.domainLabel}: {t.domains[service.domain]}
               </p>
               <p class="mt-5 max-w-3xl text-lg">{service.description}</p>

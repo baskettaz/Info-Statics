@@ -21,14 +21,14 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
       <ProjectFilter label={t.ui.filterLabel} allLabel={t.ui.filterAll} domainLabels={t.domains} />
       {
         t.projects.items.length === 0 ? (
-          <p class="border border-ink/15 p-10 text-ink-soft">{t.ui.emptyList}</p>
+          <p class="border border-ink/30 p-10 text-ink">{t.ui.emptyList}</p>
         ) : (
           <ul class="card-grid on-light">
             {t.projects.items.map((project, index) => (
               <li id={project.id} data-project data-domain={project.domain}>
                 <span class="index-no">{number(index)} · {t.domains[project.domain]}</span>
-                <h2 class="mt-8 text-[30px]">{project.title}</h2>
-                <p class="mt-4 text-ink-soft">{project.summary}</p>
+                <h2 class="mt-8 text-3xl">{project.title}</h2>
+                <p class="mt-4 text-ink">{project.summary}</p>
                 {project.methodNote && (
                   <p class="mt-4 text-base">
                     <strong>{t.projects.methodLabel}:</strong> {project.methodNote}

@@ -1,29 +1,25 @@
 <!--
 SYNC IMPACT REPORT (scratch material for review; remove before committing)
 
-Version change: 1.0.1 → 2.0.0
-Bump rationale: MAJOR. Principle V is redefined: the no-build-step rule is replaced by an
-Astro static build styled with Tailwind CSS. Owner-directed change (framework and styling).
-Principle I is expanded: the palette is defined once as Tailwind theme tokens.
+Version change: 2.0.0 -> 2.1.0
+Bump rationale: MINOR. Two owner decisions of 2026-12-04 materially change guidance without removing
+or redefining a principle and without changing the three palette colors:
+  - Principle I: page and content backgrounds may use a tint of Charcoal Slate mixed into Mist Grey,
+    provided text contrast meets WCAG AA (needed by feature 002, mid-grey background).
+  - Principle III: Publications is suspended from the baseline page set (owner revision in
+    feature 001, 2026-12-04). The published page set is Home, About, Services, Projects, Contact.
 
 Modified principles:
-  - I. Brand Fidelity (expanded: palette as Tailwind theme tokens)
-  - V. Simple Static Delivery (redefined: Astro static build with Tailwind CSS)
-Added principles:
-  - I. Brand Fidelity (NON-NEGOTIABLE)
-  - II. Four-Language Parity
-  - III. Classical Site Structure
-  - IV. Verifiable and Original Content
-  - V. Simple Static Delivery
-Added sections: Technical Constraints; Content Workflow; Governance.
+  - I. Brand Fidelity (clarified: background role of Mist Grey and its tints)
+  - III. Classical Site Structure (baseline page set: Publications suspended)
+Added sections: none.
 Removed sections: none.
 
-Resolved TODOs:
-  - TODO(SECOND_LANGUAGE): resolved to German (owner decision).
-    Bulgarian and French follow in later iterations.
+Templates: no template files changed (dependent commands read this file at run time).
 
 Deferred TODOs:
   - TODO(GUIDANCE_FILE): no runtime development guidance file exists yet.
+  - Content Workflow requires commits, but the project has no git repository yet (owner decision).
 -->
 
 # Info-Statics Constitution
@@ -33,7 +29,8 @@ Deferred TODOs:
 ### I. Brand Fidelity (NON-NEGOTIABLE)
 The logo palette is the only brand palette for the website:
 - Charcoal Slate `#4B5058`: primary text, navigation, and structural elements.
-- Mist Grey `#F4F5F6`: page backgrounds and light surfaces.
+- Mist Grey `#F4F5F6`: light surfaces. Page and content backgrounds use Mist Grey or a tint of
+  Charcoal Slate mixed into Mist Grey, chosen so that Charcoal Slate text meets WCAG AA.
 - Signal Red `#D7263D`: the single accent, reserved for calls to action and key highlights.
 
 All other colors MUST be tints or shades of Charcoal Slate or Mist Grey. Signal Red MUST NOT be used
@@ -70,8 +67,10 @@ The site MUST follow a classic, predictable structure:
   skill-set listing.
 - The business MUST be presented as a combination of informatics (information technology) and statics
   (statistical calculations). Both domains MUST appear on the Home and Services pages.
-- The baseline page set for the first iteration is Home, About, Services, Projects, Publications, and
-  Contact. Adding or removing a page is an amendment to this principle.
+- The baseline page set for the first iteration is Home, About, Services, Projects, and Contact.
+  Publications is suspended (owner decision, 2026-12-04): it MUST NOT be published or linked until
+  an amendment restores it. Adding, removing, suspending, or restoring a page is an amendment to this
+  principle.
 
 Rationale: a familiar structure lets visitors find information quickly and keeps the four language
 versions aligned.
@@ -142,4 +141,4 @@ Compliance review: every page or content change MUST be checked against this con
 is published. Any deviation MUST be either corrected or recorded as an amendment with justification.
 Runtime development guidance: TODO(GUIDANCE_FILE): none is defined yet.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-03
+**Version**: 2.1.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-04

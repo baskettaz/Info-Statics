@@ -53,6 +53,15 @@ export interface Dictionary {
     viewServices: string;
     contactCta: string;
     readMore: string;
+    /** Interactive logo (feature 003, contracts/interactive-logo.md). */
+    logo: {
+      info: string;
+      statics: string;
+      infoAria: string;
+      staticsAria: string;
+      replay: string;
+      hint: string;
+    };
   };
   domains: Record<Domain, string>;
   proficiency: Record<Proficiency, string>;
@@ -114,6 +123,14 @@ export const en: Dictionary = {
     viewServices: 'View services',
     contactCta: 'Contact',
     readMore: 'Read more',
+    logo: {
+      info: 'Info',
+      statics: 'Statics',
+      infoAria: 'Info: informatics services',
+      staticsAria: 'Statics: statistics services',
+      replay: 'Replay',
+      hint: 'Choose a side of the logo',
+    },
   },
   domains: { informatics: 'Informatics', statistics: 'Statistics', both: 'Informatics and statistics' },
   proficiency: { working: 'Working knowledge', proficient: 'Proficient', expert: 'Expert' },

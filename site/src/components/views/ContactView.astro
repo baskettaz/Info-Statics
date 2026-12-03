@@ -18,7 +18,7 @@ const hasContact = t.contact.email !== '' || t.contact.profiles.length > 0;
   <section class="py-20">
     <div class="container-wide grid gap-12 md:grid-cols-2">
       {
-        !hasContact && <p class="border border-ink/15 p-10 text-ink-soft">{t.ui.emptyList}</p>
+        !hasContact && <p class="border border-ink/30 p-10 text-ink">{t.ui.emptyList}</p>
       }
       {
         t.contact.email && (

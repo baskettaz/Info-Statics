@@ -41,12 +41,12 @@ for (const project of t.projects.items) {
     </div>
   </section>
 
-  <section class="surface-mist-deep py-20">
+  <section class="surface-mist-light py-20">
     <div class="container-wide">
       <h2 class="section-title mb-10">{t.about.skillSetHeading}</h2>
       {
         t.skills.skillSet.length === 0 ? (
-          <p class="text-ink-soft">{t.about.skillSetEmpty}</p>
+          <p class="text-ink">{t.about.skillSetEmpty}</p>
         ) : (
           <ul class="grid gap-x-10 gap-y-3 md:grid-cols-2">
             {t.skills.skillSet.map((skill) => (
