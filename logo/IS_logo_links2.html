@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IS logo – links</title>
+<style>
+  :root { --grey:#4B5058; --white:#F4F5F6; --red:#D7263D; }
+  html, body { height:100%; margin:0; }
+  body { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+         background:radial-gradient(circle at 50% 38%, #ffffff 0%, #e9ebee 100%);
+         font-family:Helvetica, Arial, sans-serif; color:var(--grey); }
+  svg { width:min(72vmin, 460px); height:auto; overflow:visible; filter:drop-shadow(0 14px 18px rgba(40,45,55,.18)); }
+  #hint { margin:0; font-size:14px; letter-spacing:.04em; opacity:0; transition:opacity .8s; }
+  .ready #hint { opacity:.75; }
+  #hint b { color:var(--red); }
+  button { font:inherit; padding:7px 16px; border:1px solid var(--grey); background:none; color:var(--grey);
+           border-radius:20px; cursor:pointer; opacity:.7; } button:hover { opacity:1; }
+
+  /* intro animation (unchanged) */
+  .draw { stroke-dasharray:1; stroke-dashoffset:1; }
+  .tile, .bar { opacity:0; }
+  .tile { transform-box:fill-box; transform-origin:center; transform:scale(.6); }
+  .bar  { transform-box:fill-box; transform-origin:center; transform:scaleY(0); }
+  .line { transform-box:fill-box; transform-origin:center; transform:scaleY(0); }
+  .play .brace { animation:draw .9s ease-out forwards; }
+  .play .tile  { animation:pop .6s cubic-bezier(.2,1.4,.4,1) .2s forwards; }
+  .play .bar   { animation:grow .4s ease-out .8s forwards; }
+  .play .stem  { animation:grow .4s ease-out .9s forwards; }
+  .play .s     { animation:draw .8s ease-in-out 1.1s forwards; }
+  .play .line  { animation:grow .6s ease-out 1.8s forwards; }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+  @keyframes pop  { to { opacity:1; transform:scale(1); } }
+  @keyframes grow { to { opacity:1; transform:scaleY(1); } }
+
+  /* whole-window halves: the selected half of the page gets a little darker, edge = the red line */
+  .half { position:fixed; top:0; bottom:0; width:50%; background:rgb(75 80 88 / .10);
+          opacity:0; pointer-events:none; transition:opacity .3s; z-index:0; }
+  #halfL { left:0; } #halfR { right:0; }
+  body:has(#linkI:is(:hover,:focus-visible)) #halfL,
+  body:has(#linkS:is(:hover,:focus-visible)) #halfR { opacity:1; }
+  svg, #hint, button { position:relative; z-index:1; }
+
+  /* links: only active once the intro has finished */
+  .lnk { pointer-events:none; cursor:pointer; outline:none; }
+  .ready .lnk { pointer-events:auto; }
+  .hit { fill:transparent; }
+  .pill { fill:#fff; fill-opacity:0; transition:fill-opacity .25s; }
+  .letter { transition:transform .3s cubic-bezier(.2,1.4,.4,1), opacity .25s, filter .25s; }
+  .lbl { font:600 8px Helvetica, Arial, sans-serif; fill:var(--grey); opacity:0;
+         transform:translateY(4px); transition:opacity .25s, transform .25s; }
+  .lnk:hover .letter, .lnk:focus-visible .letter { transform:translateY(-3px) scale(1.12); filter:drop-shadow(0 0 3px rgba(255,255,255,.6)); }
+  .lnk:hover .pill,  .lnk:focus-visible .pill   { fill-opacity:.14; }
+  .lnk:hover .lbl,   .lnk:focus-visible .lbl    { opacity:1; transform:translateY(0); }
+  .lnk:focus-visible .pill { stroke:var(--red); stroke-width:1; }
+  svg:has(.lnk:hover) .lnk:not(:hover) .letter { opacity:.5; }   /* dim the other letter */
+
+  @media (prefers-reduced-motion: reduce) {
+    .draw { stroke-dashoffset:0; } .tile, .bar, .line { opacity:1; transform:none; }
+    .play * { animation:none !important; } .letter, .pill, .lbl, .half { transition:none; }
+  }
+</style>
+</head>
+<body>
+<div class="half" id="halfL"></div><div class="half" id="halfR"></div>
+<svg id="logo" viewBox="0 0 200 200" role="group" aria-label="IS logo">
+  <g fill="none" stroke="var(--grey)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path class="brace draw" pathLength="1" d="M30 52C20 52 18 58 18 68L18 88C18 95 14 99 8 100C14 101 18 105 18 112L18 132C18 142 20 148 30 148"/>
+    <path class="brace draw" pathLength="1" d="M170 52C180 52 182 58 182 68L182 88C182 95 186 99 192 100C186 101 182 105 182 112L182 132C182 142 180 148 170 148"/>
+  </g>
+  <rect class="tile" x="40" y="40" width="120" height="120" rx="24" fill="var(--grey)"/>
+
+  <!-- I = link 1 -->
+  <a id="linkI" class="lnk" target="_blank" rel="noopener noreferrer">
+    <rect class="hit" x="0" y="20" width="100" height="160"/>
+    <path class="pill" d="M100 40H64A24 24 0 0 0 40 64V136A24 24 0 0 0 64 160H100Z"/>
+    <g class="letter" fill="var(--white)" style="transform-origin:84px 100px">
+      <rect class="bar" x="72" y="72" width="24" height="6"/>
+      <rect class="bar stem" x="79.5" y="72" width="9" height="56"/>
+      <rect class="bar" x="72" y="122" width="24" height="6"/>
+    </g>
+    <text class="lbl" x="84" y="188" text-anchor="middle"></text>
+  </a>
+
+  <!-- S = link 2 -->
+  <a id="linkS" class="lnk" target="_blank" rel="noopener noreferrer">
+    <rect class="hit" x="100" y="20" width="100" height="160"/>
+    <path class="pill" d="M100 40H136A24 24 0 0 1 160 64V136A24 24 0 0 1 136 160H100Z"/>
+    <g class="letter" style="transform-origin:116px 100px">
+      <path class="s draw" pathLength="1" fill="none" stroke="var(--white)" stroke-width="7"
+            d="M124 85C124 79 120 76 116 76C111 76 108 79 108 85.5C108 91 111 94 116 100C121 106 124 109 124 114.5C124 121 121 124 116 124C111 124 108 121 108 115"/>
+    </g>
+    <text class="lbl" x="116" y="188" text-anchor="middle"></text>
+  </a>
+
+  <path class="line" d="M100 28V172" stroke="var(--red)" stroke-width="1.4" fill="none" pointer-events="none"/>
+</svg>
+<p id="hint">Click the <b>left</b> or the <b>right</b> half</p>
+<button id="replay" type="button">Replay</button>
+
+<script>
+  // ▼▼ EDIT HERE: the two destinations and the labels shown on hover ▼▼
+  const LINKS = {
+    I: { href: 'https://example.com/info',    label: 'Info' },
+    S: { href: 'https://example.com/statics', label: 'Statics' }
+  };
+  // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+  for (const key in LINKS) {
+    const a = document.getElementById('link' + key);
+    a.setAttribute('href', LINKS[key].href);
+    a.setAttribute('aria-label', 'Open ' + LINKS[key].label);
+    a.querySelector('.lbl').textContent = LINKS[key].label;
+  }
+
+  const logo = document.getElementById('logo');
+  let timer;
+  function play() {
+    clearTimeout(timer);
+    document.body.classList.remove('ready');
+    logo.classList.remove('play');
+    void logo.getBoundingClientRect();            // restart the CSS animation
+    logo.classList.add('play');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    timer = setTimeout(() => document.body.classList.add('ready'), reduced ? 0 : 2500);
+  }
+  document.getElementById('replay').addEventListener('click', play);
+  play();
+</script>
+</body>
+</html>
