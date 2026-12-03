@@ -1,0 +1,67 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { pageHref, pageNames, type Lang } from '../i18n';
+import type { Dictionary, PageName } from '../i18n/en';
+
+interface Props {
+  lang: Lang;
+  page: PageName;
+  dict: Dictionary;
+}
+
+const { lang, page, dict } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container-wide flex flex-wrap items-center gap-x-10 gap-y-4 py-5">
+    <a href={pageHref(lang, 'index')} class="mr-auto flex items-center gap-4">
+      <span class="logo-chip">
+        <img src="/images/logo/IS_logo_color.svg" alt={dict.brand.logoAlt} width="40" height="40" />
+      </span>
+      <span class="brand">{dict.brand.name}</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle btn btn-outline py-2"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-menu-toggle
+    >
+      {dict.ui.menuOpen}
+    </button>
+
+    <div
+      id="site-nav"
+      data-open="false"
+      class="flex w-full flex-col gap-6 pb-4 min-[900px]:w-auto min-[900px]:flex-row min-[900px]:items-center min-[900px]:gap-10 min-[900px]:pb-0"
+    >
+      <nav aria-label="Main">
+        <ul class="flex flex-col gap-4 min-[900px]:flex-row min-[900px]:gap-8">
+          {
+            pageNames.map((name) => (
+              <li>
+                <a href={pageHref(lang, name)} class="nav-link" aria-current={name === page ? 'page' : undefined}>
+                  {dict.nav[name]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <LanguageSwitcher lang={lang} page={page} dict={dict} />
+    </div>
+  </div>
+</header>
+
+<script>
+  // Progressive enhancement: the menu toggle only appears when JavaScript runs (see styles/global.css).
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = document.getElementById('site-nav');
+
+  toggle?.addEventListener('click', () => {
+    const open = nav?.dataset.open !== 'true';
+    nav?.setAttribute('data-open', String(open));
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

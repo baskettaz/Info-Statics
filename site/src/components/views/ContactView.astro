@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import { resolve, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { dict: t } = resolve(lang);
+const hasContact = t.contact.email !== '' || t.contact.profiles.length > 0;
+---
+
+<Layout lang={lang} page="contact" title={`${t.contact.heading} · ${t.brand.name}`}>
+  <PageHero kicker={t.brand.name} title={t.contact.heading} intro={t.contact.intro} />
+
+  <section class="py-20">
+    <div class="container-wide grid gap-12 md:grid-cols-2">
+      {
+        !hasContact && <p class="border border-ink/15 p-10 text-ink-soft">{t.ui.emptyList}</p>
+      }
+      {
+        t.contact.email && (
+          <div>
+            <p class="kicker">{t.contact.emailLabel}</p>
+            <a href={`mailto:${t.contact.email}`} class="text-2xl underline underline-offset-4 hover:text-accent">
+              {t.contact.email}
+            </a>
+          </div>
+        )
+      }
+      {
+        t.contact.profiles.length > 0 && (
+          <div>
+            <p class="kicker">{t.contact.profilesHeading}</p>
+            <ul class="flex flex-col gap-3 text-xl">
+              {t.contact.profiles.map((profile) => (
+                <li>
+                  <a href={profile.url} rel="noopener" class="underline underline-offset-4 hover:text-accent">
+                    {profile.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Layout>

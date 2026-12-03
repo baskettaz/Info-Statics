@@ -1,0 +1,40 @@
+---
+import { pageHref, pageNames, type Lang } from '../i18n';
+import type { Dictionary } from '../i18n/en';
+
+interface Props {
+  lang: Lang;
+  dict: Dictionary;
+}
+
+const { lang, dict } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container-wide flex flex-col gap-8 border-b border-paper/15 py-12 min-[900px]:flex-row min-[900px]:items-center">
+    <a href={pageHref(lang, 'index')} class="flex items-center gap-4 min-[900px]:mr-auto">
+      <span class="logo-chip">
+        <img src="/images/logo/IS_logo_color.svg" alt={dict.brand.logoAlt} width="40" height="40" />
+      </span>
+      <span class="brand">{dict.brand.name}</span>
+    </a>
+    <nav aria-label="Footer">
+      <ul class="flex flex-wrap gap-x-8 gap-y-3">
+        {
+          pageNames.map((name) => (
+            <li>
+              <a href={pageHref(lang, name)} class="nav-link">
+                {dict.nav[name]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+  <div class="container-wide flex flex-col justify-between gap-2 py-6 text-[15px] min-[900px]:flex-row">
+    <span>{dict.footerNote}</span>
+    <span>© {year} {dict.brand.name}</span>
+  </div>
+</footer>

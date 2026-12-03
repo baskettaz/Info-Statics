@@ -1,0 +1,49 @@
+---
+import { pageHref, releasedLanguages, type Lang } from '../i18n';
+import type { Dictionary, PageName } from '../i18n/en';
+
+interface Props {
+  lang: Lang;
+  page: PageName;
+  dict: Dictionary;
+}
+
+const { lang, page, dict } = Astro.props;
+// Each option points at the same page in that language (Page.equivalents), so the current page is kept.
+const others = releasedLanguages.filter((code) => code !== lang);
+---
+
+<div class="flex items-center gap-3">
+  <label for="lang-select" class="sr-only">{dict.switcherLabel}</label>
+  <select id="lang-select" class="lang-select" data-lang-select>
+    {
+      releasedLanguages.map((code) => (
+        <option value={pageHref(code, page)} lang={code} selected={code === lang}>
+          {dict.languageNames[code]}
+        </option>
+      ))
+    }
+  </select>
+  <noscript>
+    <ul class="flex gap-4" aria-label={dict.switcherLabel}>
+      {
+        others.map((code) => (
+          <li>
+            <a href={pageHref(code, page)} hreflang={code} lang={code} class="underline underline-offset-4">
+              {dict.languageNames[code]}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </noscript>
+</div>
+
+<script>
+  // Progressive enhancement: choosing a language opens the same page in that language.
+  // Without JavaScript the select is hidden and the <noscript> links are shown instead.
+  const select = document.querySelector<HTMLSelectElement>('[data-lang-select]');
+  select?.addEventListener('change', () => {
+    window.location.href = select.value;
+  });
+</script>

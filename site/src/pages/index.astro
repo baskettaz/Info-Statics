@@ -1,0 +1,35 @@
+---
+// Language chooser at "/". Lists only released languages and does not redirect.
+import Layout from '../layouts/Layout.astro';
+import { pageHref, releasedLanguages } from '../i18n';
+import { en as t } from '../i18n/en';
+---
+
+<Layout lang="en" page="index" title={`${t.brand.name} · ${t.home.kicker}`}>
+  <section class="relative overflow-hidden text-paper">
+    <img
+      src="/images/photos/hero-solar-field.jpg"
+      alt={t.ui.photoAlt}
+      width="2200"
+      height="1464"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="hero-overlay absolute inset-0" aria-hidden="true"></div>
+    <div class="container-wide relative flex min-h-[620px] flex-col justify-center py-24 md:min-h-[720px]">
+      <p class="kicker">{t.home.kicker}</p>
+      <h1 class="display-title">{t.chooser.heading}</h1>
+      <p class="lead mt-8">{t.chooser.intro}</p>
+      <ul class="mt-10 flex flex-wrap gap-4">
+        {
+          releasedLanguages.map((code) => (
+            <li>
+              <a href={pageHref(code, 'index')} hreflang={code} lang={code} class="btn btn-light">
+                {t.languageNames[code]} <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>

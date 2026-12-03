@@ -1,0 +1,115 @@
+---
+// Home page body, shared by every language so the structure is identical (Principle II).
+import Layout from '../../layouts/Layout.astro';
+import { pageHref, resolve, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { dict: t } = resolve(lang);
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<Layout lang={lang} page="index" title={`${t.brand.name} · ${t.home.kicker}`}>
+  <!-- Hero with the skeleton's photo and a charcoal overlay -->
+  <section class="relative overflow-hidden text-paper">
+    <img
+      src="/images/photos/hero-solar-field.jpg"
+      alt={t.ui.photoAlt}
+      width="2200"
+      height="1464"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="hero-overlay absolute inset-0" aria-hidden="true"></div>
+    <div class="container-wide relative flex min-h-[620px] flex-col justify-center py-24 md:min-h-[720px]">
+      <p class="kicker">{t.home.kicker}</p>
+      <h1 class="display-title max-w-4xl">{t.home.heading}</h1>
+      <p class="lead mt-8 max-w-2xl">{t.home.intro}</p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a class="btn btn-light" href={pageHref(lang, 'services')}>{t.ui.viewServices} <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href={pageHref(lang, 'contact')}>{t.ui.contactCta}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview: the two domains -->
+  <section class="py-24">
+    <div class="container-wide grid gap-10 md:grid-cols-2 md:gap-24">
+      <div>
+        <p class="kicker">{t.brand.name}</p>
+        <h2 class="section-title">{t.home.domainsHeading}</h2>
+      </div>
+      <p class="lead self-end">{t.services.intro}</p>
+    </div>
+    <div class="container-wide card-grid on-light mt-16">
+      <article>
+        <span class="index-no">01</span>
+        <h3 class="mt-8 text-[32px]">{t.domains.informatics}</h3>
+        <p class="mt-4 text-ink-soft">{t.home.informaticsText}</p>
+      </article>
+      <article>
+        <span class="index-no">02</span>
+        <h3 class="mt-8 text-[32px]">{t.domains.statistics}</h3>
+        <p class="mt-4 text-ink-soft">{t.home.statisticsText}</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Services on a dark surface, as in the skeleton -->
+  <section class="surface-dark py-24">
+    <div class="container-wide">
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="kicker">{t.nav.services}</p>
+          <h2 class="section-title max-w-2xl">{t.services.heading}</h2>
+        </div>
+        <a href={pageHref(lang, 'services')} class="nav-link">{t.home.servicesLink} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="card-grid">
+        {
+          t.services.items.map((service, index) => (
+            <article>
+              <span class="index-no">{number(index)}</span>
+              <h3 class="mt-10 text-[28px]">{service.name}</h3>
+              <p class="mt-4">{service.description}</p>
+              <p class="mt-6 text-[15px] uppercase tracking-wider">{t.domains[service.domain]}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects feature with the skeleton's second photo -->
+  <section class="py-24">
+    <div class="container-wide grid overflow-hidden border border-ink/15 md:grid-cols-[1.25fr_1fr]">
+      <img
+        src="/images/photos/lattice-structure.jpg"
+        alt=""
+        width="1500"
+        height="1000"
+        loading="lazy"
+        class="h-72 w-full object-cover md:h-full md:min-h-[460px]"
+      />
+      <div class="flex flex-col justify-center gap-6 p-10 md:p-14">
+        <p class="kicker mb-0">{t.domains.both}</p>
+        <h2 class="section-title">{t.projects.heading}</h2>
+        <p class="text-ink-soft">{t.projects.intro}</p>
+        <a class="btn self-start" href={pageHref(lang, 'projects')}>{t.ui.readMore} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to action -->
+  <section class="surface-mist-deep py-24">
+    <div class="container-wide flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+      <div>
+        <p class="kicker">{t.contact.heading}</p>
+        <h2 class="section-title max-w-2xl">{t.contact.intro}</h2>
+      </div>
+      <a class="btn bg-ink text-paper" href={pageHref(lang, 'contact')}>{t.ui.contactCta} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Layout>

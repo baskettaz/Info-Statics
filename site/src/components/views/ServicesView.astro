@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import { resolve, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { dict: t } = resolve(lang);
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<Layout lang={lang} page="services" title={`${t.services.heading} · ${t.brand.name}`}>
+  <PageHero kicker={t.brand.name} title={t.services.heading} intro={t.services.intro} />
+
+  <section class="py-20">
+    <div class="container-wide border-t border-ink/15">
+      {
+        t.services.items.map((service, index) => (
+          <article class="grid gap-4 border-b border-ink/15 py-14 md:grid-cols-[120px_1fr]">
+            <span class="index-no">{number(index)}</span>
+            <div>
+              <h2 class="section-title">{service.name}</h2>
+              <p class="mt-4 text-[15px] uppercase tracking-wider text-ink-soft">
+                {t.services.domainLabel}: {t.domains[service.domain]}
+              </p>
+              <p class="mt-5 max-w-3xl text-lg">{service.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

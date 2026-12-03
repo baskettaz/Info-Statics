@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import SkillsMatrix from '../SkillsMatrix.astro';
+import { pageHref, resolve, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { dict: t } = resolve(lang);
+
+// Evidence links point to the project anchors on this language's projects page (research.md section 4).
+const evidence: Record<string, { title: string; href: string }> = {};
+for (const project of t.projects.items) {
+  evidence[project.id] = { title: project.title, href: `${pageHref(lang, 'projects')}#${project.id}` };
+}
+---
+
+<Layout lang={lang} page="about" title={`${t.about.heading} · ${t.brand.name}`}>
+  <PageHero kicker={t.brand.name} title={t.about.heading} intro={t.about.intro} />
+
+  <section class="py-20">
+    <div class="container-wide">
+      <h2 class="section-title mb-10">{t.about.skillsHeading}</h2>
+      <SkillsMatrix
+        areas={t.skills.areas}
+        labels={{
+          caption: t.about.matrix.caption,
+          name: t.about.matrix.name,
+          domain: t.about.matrix.domain,
+          proficiency: t.about.matrix.proficiency,
+          evidence: t.about.matrix.evidence,
+          empty: t.about.skillsEmpty,
+        }}
+        domainLabels={t.domains}
+        proficiencyLabels={t.proficiency}
+        evidence={evidence}
+      />
+    </div>
+  </section>
+
+  <section class="surface-mist-deep py-20">
+    <div class="container-wide">
+      <h2 class="section-title mb-10">{t.about.skillSetHeading}</h2>
+      {
+        t.skills.skillSet.length === 0 ? (
+          <p class="text-ink-soft">{t.about.skillSetEmpty}</p>
+        ) : (
+          <ul class="grid gap-x-10 gap-y-3 md:grid-cols-2">
+            {t.skills.skillSet.map((skill) => (
+              <li class="border-b border-ink/15 pb-3">
+                <span class="mr-3 text-accent" aria-hidden="true">→</span>
+                {skill}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</Layout>

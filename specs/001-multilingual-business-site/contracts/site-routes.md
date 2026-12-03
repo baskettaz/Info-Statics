@@ -1,10 +1,17 @@
-# Contract: Public Site Routes and Navigation (v2)
+# Contract: Public Site Routes and Navigation (v2.1)
 
 **Feature**: [spec.md](../spec.md) | **Plan**: [plan.md](../plan.md) | **Data model**: [data-model.md](../data-model.md)
 
-**Version**: 2.0.0. Version 1 used identical file names in every language. Version 2 uses localized
-slugs for German and Bulgarian, as set out in plan.md Decision 3. This is a breaking change to the
-public URLs, so any link made under version 1 must be updated.
+**Version**: 2.1.0. Version 1 used identical file names in every language. Version 2 uses localized
+slugs for German and Bulgarian, as set out in plan.md Decision 3. Version 2.1 changes the URL form from
+`name.html` to directory URLs (`/en/about/`), because Astro's `file` format would serve the English home
+at `/en.html` and make `/en/` return 404 on static hosts. This is a breaking change to the public URLs,
+so any link made under version 1 or 2.0 must be updated.
+
+**Version 2.2.0 (2026-12-04, owner decision)**: Publications is **suspended**. Its routes (`/en/publications/`,
+`/de/publikationen/`) are not built and the navigation has five items. The language switcher is a select
+box listing all released languages, with the current one selected; without JavaScript it is replaced by
+links to the other languages. Where this section conflicts with the text below, this section applies.
 
 This website exposes no API. Its public contract is the set of URLs, the navigation order, and the
 language-switching behavior that visitors and any linking site depend on.
@@ -13,21 +20,22 @@ language-switching behavior that visitors and any linking site depend on.
 
 | Page (`Page.name`) | English | German |
 |--------------------|---------|--------|
-| index (Home) | `/en/index.html` | `/de/index.html` |
-| about | `/en/about.html` | `/de/ueber-uns.html` |
-| services | `/en/services.html` | `/de/dienstleistungen.html` |
-| projects | `/en/projects.html` | `/de/projekte.html` |
-| publications | `/en/publications.html` | `/de/publikationen.html` |
-| contact | `/en/contact.html` | `/de/kontakt.html` |
+| index (Home) | `/en/` | `/de/` |
+| about | `/en/about/` | `/de/ueber-uns/` |
+| services | `/en/services/` | `/de/dienstleistungen/` |
+| projects | `/en/projects/` | `/de/projekte/` |
+| publications | `/en/publications/` | `/de/publikationen/` |
+| contact | `/en/contact/` | `/de/kontakt/` |
 
-The language chooser is `/index.html` and lists English (default) and German. It does not redirect.
+The language chooser is `/` and lists English (default) and German. It does not redirect.
 
-**Reserved, not released**: Bulgarian paths (`/bg/za-nas.html`, `/bg/uslugi.html`,
-`/bg/proekti.html`, `/bg/publikacii.html`, `/bg/kontakt.html`, and `/bg/index.html`). No released page
-may link to these paths until the Bulgarian language is complete (FR-004).
+**Reserved, not released**: Bulgarian paths (`/bg/za-nas/`, `/bg/uslugi/`, `/bg/proekti/`,
+`/bg/publikacii/`, `/bg/kontakt/`, and `/bg/`). No released page may link to these paths until the
+Bulgarian language is complete (FR-004).
 
-Routes are produced by the Astro static build with `build.format: 'file'`, so each page is a `.html`
-file under `dist/`.
+Routes are produced by the Astro static build with `build.format: 'directory'` (see `site/astro.config.mjs`),
+so each page is `index.html` inside a folder under `dist/`, and the trailing-slash URLs resolve on any
+static host.
 
 ## Navigation order (every page, every language)
 

@@ -1,0 +1,41 @@
+---
+import type { Domain } from '../i18n/en';
+
+interface Props {
+  label: string;
+  allLabel: string;
+  domainLabels: Record<Domain, string>;
+}
+
+const { label, allLabel, domainLabels } = Astro.props;
+const domains: Domain[] = ['informatics', 'statistics', 'both'];
+---
+
+<!-- Shown only with JavaScript (styles/global.css). Without it, all entries stay visible. -->
+<div class="project-filter mb-10 flex-wrap items-center gap-3" role="group" aria-label={label}>
+  <button type="button" class="border border-ink/25 px-4 py-2 text-[15px] uppercase tracking-wider aria-pressed:bg-ink aria-pressed:text-paper" data-filter="all" aria-pressed="true">
+    {allLabel}
+  </button>
+  {
+    domains.map((domain) => (
+      <button type="button" class="border border-ink/25 px-4 py-2 text-[15px] uppercase tracking-wider aria-pressed:bg-ink aria-pressed:text-paper" data-filter={domain} aria-pressed="false">
+        {domainLabels[domain]}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const entries = document.querySelectorAll<HTMLElement>('[data-project]');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter ?? 'all';
+      entries.forEach((entry) => {
+        entry.hidden = filter !== 'all' && entry.dataset.domain !== filter;
+      });
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+    });
+  });
+</script>
